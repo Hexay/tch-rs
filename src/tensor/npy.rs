@@ -240,6 +240,8 @@ impl crate::Tensor {
             zip.start_file(format!("{}.npy", name.as_ref()), options)?;
             tensor.as_ref().write(&mut zip)?
         }
+        // On drop, errors would be lost.
+        zip.finish()?;
         Ok(())
     }
 }
